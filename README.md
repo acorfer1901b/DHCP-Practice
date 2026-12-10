@@ -1,8 +1,6 @@
 # DHCP - Practice A
 
-Guía completa de la práctica **DHCP Practice A**, preparada como material de consulta para realizarla desde cero y repasar sus comprobaciones durante el examen.
-
-La guía sigue la versión más reciente del enunciado incluida en el material: **DHCP. Practice A, 9 páginas**. Esa versión configura tres máquinas (`server`, `cliente` e `impresora`) y añade al final el enrutamiento y NAT. En el ZIP de apuntes también aparece una versión anterior de 8 páginas: contiene una errata en la IP del servidor interno (`192.168.57.0.10`) y no incluye el apartado de NAT. Para esta práctica, la IP correcta del servidor es **192.168.57.10**.
+La guía sigue la versión más reciente del enunciado incluida en el material: **DHCP. Practice A, 9 páginas**. Esa versión configura tres máquinas (`server`, `cliente` e `impresora`) y añade al final el enrutamiento y NAT. La IP correcta del servidor es **192.168.57.10**.
 
 > **Importante:** el enunciado indica que la documentación debe guardarse en `doc/` y que no se deben incluir capturas de pantalla. Se pueden pegar salidas de comandos en texto, pero hay que indicar también el comando que las ha generado. Esta guía no utiliza imágenes.
 
@@ -1429,7 +1427,7 @@ ping -c 4 example.com
 
 ---
 
-## 15. Preguntas rápidas para repasar
+## 15. Preguntas
 
 ### ¿Qué diferencia hay entre `default-lease-time` y `max-lease-time`?
 
@@ -1492,29 +1490,3 @@ Para realizar NAT de salida: los paquetes de la red `192.168.57.0/24` salen haci
 Porque en el enunciado es una dirección de ejemplo que debe sustituirse por la puerta de enlace real de la red pública.
 
 ---
-
-## Checklist final de la práctica
-
-- [ ] `server` tiene dos conexiones: pública e interna.
-- [ ] La interfaz interna de `server` tiene `192.168.57.10/24`.
-- [ ] `isc-dhcp-server` está instalado.
-- [ ] `INTERFACESv4` apunta a la interfaz interna correcta.
-- [ ] Existe una copia de seguridad `/etc/dhcp/dhcpd.conf.bak`.
-- [ ] `dhcpd.conf` contiene el dominio, DNS, tiempos, subred y rango dinámico solicitados.
-- [ ] La sintaxis se valida con `dhcpd -t`.
-- [ ] El servicio aparece como `active (running)`.
-- [ ] El servidor escucha en UDP 67.
-- [ ] `cliente` recibe una IP entre `192.168.57.20` y `192.168.57.50`.
-- [ ] Los logs muestran el intercambio DORA.
-- [ ] La concesión dinámica aparece en `/var/lib/dhcp/dhcpd.leases`.
-- [ ] `impresora` tiene la MAC `08:00:27:11:22:33`.
-- [ ] `impresora` recibe `192.168.57.111`.
-- [ ] La concesión predeterminada de impresora es de 7200 segundos.
-- [ ] En `server`, `net.ipv4.ip_forward` vale `1`.
-- [ ] La regla NAT utiliza la interfaz pública real.
-- [ ] El gateway público del servidor es el correcto.
-- [ ] Los clientes utilizan `192.168.57.10` como gateway.
-- [ ] El cliente puede acceder a la red pública.
-- [ ] Los comandos y salidas de verificación están documentados en texto dentro de `doc/`.
-- [ ] Los cambios están guardados en Git y sincronizados con GitHub.
-
